@@ -648,7 +648,17 @@ footer b{color:var(--ink)}
 /* ================= 基础数据与工具 ================= */
 var DATA = window.__DATA__ || {meta:{}, companies:[], jobs:[]};
 var META = DATA.meta || {};
-var TODAY = META.today || '2026-12-07';
+function currentDay(){
+  try{
+    var parts = new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    var map = {};
+    parts.forEach(function(p){ map[p.type] = p.value; });
+    if(map.year && map.month && map.day) return map.year+'-'+map.month+'-'+map.day;
+  }catch(e){}
+  var d = new Date();
+  return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+}
+var TODAY = currentDay();
 var COMPANIES = DATA.companies || [];
 var JOBS = DATA.jobs || [];
 
